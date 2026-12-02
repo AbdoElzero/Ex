@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان شامل على الوحدة الثانية</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5d6475;--bd:#d9dde8;--pr:#2f5fd0;--ok:#157a43;--okb:#e1f5e9;--no:#b3261e;--nob:#fce8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1b1f2a;--tx:#eceff6;--mu:#9aa3b8;--bd:#333a4d;--pr:#7ea3ff;--ok:#5fd592;--okb:#143324;--no:#ff8a80;--nob:#3a1b1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1b1f2a;--tx:#eceff6;--mu:#9aa3b8;--bd:#333a4d;--pr:#7ea3ff;--ok:#5fd592;--okb:#143324;--no:#ff8a80;--nob:#3a1b1a;color-scheme:dark}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+.w{max-width:760px;margin:auto;padding:12px 14px 60px}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.t{font-weight:700;font-size:1.2rem;color:var(--pr);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--bd);border-radius:3px;flex:1;margin:0 12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pr);transition:.3s}
+h1{font-size:1.4rem;margin:.6em 0 .1em}h2{font-size:1.1rem;margin:1.6em 0 .6em;padding-bottom:6px;border-bottom:2px solid var(--pr)}
+.mu{color:var(--mu);font-size:.92rem}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q{font-weight:600;margin-bottom:6px}
+label.o{display:block;padding:7px 10px;margin:4px 0;border:1px solid var(--bd);border-radius:8px;cursor:pointer}
+label.o:hover{border-color:var(--pr)}input[type=radio]{margin-inline-end:8px;accent-color:var(--pr)}
+input[type=text]{width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;background:var(--pr);color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer}
+[data-theme="dark"] button{color:#111}
+button.s{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+.good{background:var(--okb)!important;border-color:var(--ok)!important}.bad{background:var(--nob)!important;border-color:var(--no)!important}
+.fb{margin-top:6px;font-size:.92rem;font-weight:600}
+#res{text-align:center;font-size:1.3rem}.sc{font-size:2.4rem;font-weight:800;color:var(--pr)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+#start input{margin:10px 0}
+</style>
+</head>
+<body>
+<header class="top"><span class="t" id="tm">25:00</span><div class="bar"><i id="pb"></i></div><span class="mu" id="pc">0/35</span></header>
+<div class="w">
+<h1>امتحان شامل على الوحدة الثانية</h1>
+<div class="mu">البيانات الشخصية – حقوق الملكية الفكرية – استخدام المعلومات والكشف عنها<br>البرمجة والذكاء الاصطناعي · الصف الأول الثانوي · الزمن: ٢٥ دقيقة · الدرجة: ٣٥</div>
+<div class="c" id="start"><label>اسم الطالب</label><input type="text" id="nm" placeholder="اكتب اسمك هنا"><div class="row"><button id="go">ابدأ الامتحان</button><button id="tb" class="s" hidden>نتائج الطلاب (للمعلم)</button></div><div id="tp" hidden style="overflow-x:auto"></div></div>
+<form id="ex" onsubmit="return false" hidden>
+<h2>السؤال الأول: اختر الإجابة الصحيحة (٢٠ درجة)</h2><div id="s1"></div>
+<h2>السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة و(✗) أمام الخاطئة (١٠ درجات)</h2><div id="s2"></div>
+<h2>السؤال الثالث: اكتب المصطلح العلمي (٥ درجات)</h2><div id="s3"></div>
+<div class="row"><button id="sub">تسليم الامتحان</button></div>
+</form>
+<div id="res" class="c" hidden></div>
+</div>
+<script>
+const M0=[
+["أي مما يلي لا يُعد بيانات شخصية وفق قانون حماية البيانات الشخصية؟",["رقم هاتف شخص محدد","بصمة إصبع موظف","بيانات عن معدل هطول الأمطار في المدينة","تسجيل صوتي لطالب"],2],
+["رقم رخصة القيادة مجرد سلسلة أرقام، ومع ذلك يُعد بيانات شخصية لأنه:",["يسمح بتحديد هوية الفرد عند دمجه مع معلومات أخرى","يحتوي على أرقام فقط","منشور في الصحف","يخص جهة حكومية"],0],
+["ما التصنيف الصحيح على الترتيب لكل من: (الاسم – رقم جواز السفر – الحالة الصحية)؟",["بيانات حساسة – بيانات أساسية – أرقام هوية","أرقام هوية – بيانات حساسة – بيانات أساسية","بيانات أساسية – بيانات حساسة – أرقام هوية","بيانات أساسية – أرقام هوية شخصية – بيانات حساسة"],3],
+["في أي الحالات التالية لا يجوز توفير البيانات الشخصية لطرف ثالث دون موافقة صاحبها؟",["تنفيذ حكم قضائي","إرسالها إلى شركة إعلانات لأغراض التسويق","حماية حياة الشخص","إتمام عقد مع الشخص"],1],
+["نشر صورة لشخص مع أصدقائه دون موافقة جميع من يظهرون فيها يُعد انتهاكًا لـ:",["حقوق الدعاية","نظام الاعتراض","حقوق الصورة","ترخيص المشاع الإبداعي"],2],
+["تعالج شركة بيانات مستخدميها وتواصل تقديم الخدمة ما لم يبدِ المستخدم اعتراضًا صريحًا. هذا النظام هو:",["نظام الاعتراض","نظام الموافقة المسبقة","سياسة الخصوصية","ترخيص مركز حماية البيانات"],0],
+["الحق الدستوري العام الذي يحمي الحياة الخاصة للفرد، وهو أوسع من حماية البيانات الشخصية، هو:",["حقوق الدعاية","حقوق الصورة","الحقوق المجاورة","الحق في الخصوصية"],3],
+["ابتكر مهندس تحسينًا عمليًا بسيطًا في أداة منزلية (أقل ابتكارًا من الاختراع). الحق الأنسب لحمايته هو:",["براءة اختراع","حق نموذج المنفعة","علامة تجارية","حقوق المؤلف"],1],
+["تستخدم شركة شعارًا لتمييز منتجاتها عن غيرها وتجدده بعد ١٠ سنوات من تسجيله. هذا الحق هو:",["براءة الاختراع","الرسوم والنماذج الصناعية","حقوق العلامة التجارية","نموذج المنفعة"],2],
+["حقوق المؤلف تحمي كل مما يلي ما عدا:",["الاختراعات التقنية الجديدة القابلة للتطبيق الصناعي","الروايات","برامج الكمبيوتر","الصور الفوتوغرافية"],0],
+["الفرق الأساسي بين حقوق الملكية الصناعية وحقوق المؤلف من حيث نشأة الحق هو أن:",["الصناعية تنشأ بمجرد الإنشاء والمؤلف تشترط التسجيل","كلتيهما تشترط التسجيل","كلتيهما تنشأ بمجرد الإنشاء","الصناعية تشترط التسجيل (الشكلية) والمؤلف تنشأ بمجرد الإنشاء"],3],
+["حق نسب المصنف إلى مؤلفه ومنع تحريفه أو تشويهه يدخل ضمن:",["الحقوق المالية","الحقوق المعنوية للمؤلف","الحقوق المجاورة","حقوق الملكية الصناعية"],1],
+["المطربون والممثلون وشركات التسجيل ومنظمات البث يتمتعون بحقوق تسمى:",["الحقوق المعنوية","الحقوق المالية","الحقوق المجاورة","حقوق الدعاية"],2],
+["نشر برنامج إذاعي قديم مرت أكثر من ٥٠ سنة على وفاة صانعيه قد يظل محتاجًا إلى التحقق من الأذونات بسبب:",["الحقوق المجاورة للمؤدين وشركات التسجيل","حقوق براءة الاختراع","مبدأ الشكلية","حقوق العلامة التجارية"],0],
+["أي مما يلي استثناء يسمح بالاستخدام دون إذن صاحب الحق؟",["نسخ أقراص موسيقية تجارية وتوزيعها على الأصدقاء","أداء أغانٍ في حفل بتذاكر مدفوعة","نشر رواية معاصرة كاملة على مدونتك","نسخ مواد وتوزيعها على طلاب الفصل لأغراض التدريس"],3],
+["أي مما يلي ليس من شروط الاقتباس؟",["تحديد المصدر بوضوح","الحصول على إذن المؤلف في كل مرة","وضع المادة المقتبسة بين علامتي اقتباس","عدم الإضرار بالمصالح المشروعة للمؤلف"],1],
+["تريد نشر صورتك بشرط ذكر اسمك، وعدم تعديلها، وعدم استخدامها تجاريًا. التراخيص المطلوب عرضها معًا هي:",["BY + ND","NC + SA فقط","BY + NC + ND","BY + SA"],2],
+["إذا عدّلت عملًا مرخصًا بترخيص SA فعليك:",["عدم نشره نهائيًا","نشره دون ذكر المصدر","نشره تجاريًا بحرية","نشره بنفس شروط الترخيص الأصلي"],3],
+["عند الاقتباس يجب أن يكون عملك المحمي هو:",["الأساس بينما العمل المقتبس منه تابع له","التابع للعمل المقتبس منه","مجرد تجميع لأجزاء من أعمال أخرى","مطابقًا للعمل الأصلي"],0],
+["الهدف من استثناءات حقوق المؤلف هو تحقيق التوازن بين:",["الربح التجاري وحماية العلامات","حماية حقوق المبدعين وضمان الاستخدام العادل للمساهمة في التطور الثقافي","التسجيل والتجديد","الخصوصية والدعاية"],1]];
+const T0=[
+["يجوز توفير البيانات الشخصية لأي طرف ثالث دون موافقة صاحبها إذا كان الطرف الثالث شركة معروفة.",0],
+["الحق في الخصوصية أضيق نطاقًا من حماية البيانات الشخصية.",0],
+["يحظر قانون حماية الملكية الفكرية نشر صورة شخص إلا بموافقته أو موافقة جميع من يظهرون فيها.",1],
+["تنشأ حقوق المؤلف بمجرد إنشاء العمل المحمي، حتى لو كان المؤلف قاصرًا.",1],
+["مدة حماية براءة الاختراع ٢٠ سنة من تاريخ تقديم الطلب.",1],
+["تنتهي حقوق العلامة التجارية نهائيًا بعد ١٠ سنوات من التسجيل ولا يمكن تجديدها.",0],
+["الحقوق المعنوية للمؤلف تحمي صلته الشخصية بمصنفه، مثل حق نسب المصنف إليه.",1],
+["يجوز نسخ قرص موسيقي تجاري وتوزيعه على الأصدقاء باعتباره استنساخًا للاستخدام الشخصي.",0],
+["يمكن الاقتباس من عمل محمي دون إذن إذا كان الاقتباس ضروريًا وتم وضعه بين علامتي اقتباس وذكر مصدره.",1],
+["ترخيص ND يسمح بتعديل العمل الأصلي بشرط ذكر اسم المؤلف.",0]];
+const W0=[
+["هو البيانات التي تحتاج إلى عناية خاصة حتى لا تؤدي إلى تمييز أو ضرر لصاحبها، مثل العرق والديانة والحالة الصحية.","البيانات الشخصية الحساسة",["حساس"]],
+["هو النظام الذي يشترط الحصول على موافقة صريحة ومسبقة من المستخدم قبل جمع بياناته الشخصية أو معالجتها.","نظام الموافقة المسبقة",["موافق"]],
+["هو المبدأ الذي يشترط تسجيل الحق لدى الجهة المختصة حتى يتمتع بالحماية القانونية.","مبدأ الشكلية",["شكلي"]],
+["هو حقوق تُمنح للمؤدين ومنتجي التسجيلات وهيئات الإذاعة لارتباطهم باستغلال المصنفات.","الحقوق المجاورة",["مجاور"]],
+["هو استخدام جزء من عمل محمي بحقوق المؤلف لشخص آخر في عملك دون إذن، بشروط معينة.","الاقتباس",["اقتباس","اقتبا"]]];
+const SHOW=false; // true = عرض الإجابات الصحيحة بعد التسليم
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=sh(M0).map(q=>{const p=sh([0,1,2,3]);return [q[0],p.map(j=>q[1][j]),p.indexOf(q[2])]}),T=sh(T0),W=sh(W0);
+const L=["أ","ب","ج","د"],$=id=>document.getElementById(id);
+let db=null,uid=null;
+(async()=>{try{if(!window.claude)return;db=await claude.use("db");const u=await claude.use("user");if(u){uid=await u.id();if(await u.canEdit())$("tb").hidden=false}}catch(e){}})();
+async function saveRes(r){const s=$("sv");if(!db||!uid){s.textContent="لم تُحفظ النتيجة (يلزم تسجيل الدخول).";return}try{await db.doc("results/"+uid).set({name:r.n,total:r.t,a:r.a,b:r.b,c:r.c,ts:Date.now()});s.textContent="تم حفظ نتيجتك ✓"}catch(e){s.textContent="تعذّر حفظ النتيجة."}}
+$("s1").innerHTML=M.map((q,i)=>`<div class="c" id="a${i}"><div class="q">${i+1}) ${q[0]}</div>${q[1].map((o,j)=>`<label class="o"><input type="radio" name="m${i}" value="${j}">${L[j]}) ${o}</label>`).join("")}<div class="fb"></div></div>`).join("");
+$("s2").innerHTML=T.map((q,i)=>`<div class="c" id="b${i}"><div class="q">${i+1}) ${q[0]}</div><label class="o"><input type="radio" name="t${i}" value="1">✓ صحيحة</label><label class="o"><input type="radio" name="t${i}" value="0">✗ خاطئة</label><div class="fb"></div></div>`).join("");
+$("s3").innerHTML=W.map((q,i)=>`<div class="c" id="c${i}"><div class="q">${i+1}) ( ........ ) ${q[0]}</div><input type="text" id="w${i}" placeholder="اكتب المصطلح"><div class="fb"></div></div>`).join("");
+const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+let left=1500,iv,done=false;
+function prog(){let n=0;M.forEach((_,i)=>document.querySelector(`input[name=m${i}]:checked`)&&n++);T.forEach((_,i)=>document.querySelector(`input[name=t${i}]:checked`)&&n++);W.forEach((_,i)=>$("w"+i).value.trim()&&n++);$("pc").textContent=n+"/35";$("pb").style.width=n/35*100+"%"}
+$("ex").addEventListener("input",prog);
+function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(left<=0){finish()}left--}
+$("go").onclick=()=>{if(!$("nm").value.trim()){$("nm").focus();$("nm").placeholder="الاسم مطلوب";return}$("start").hidden=true;$("ex").hidden=false;tick();iv=setInterval(tick,1000)};
+function mark(el,ok,msg){el.classList.add(ok?"good":"bad");el.querySelector(".fb").textContent=SHOW?msg:(ok?"✓ إجابة صحيحة":"✗ إجابة خاطئة")}
+function finish(){if(done)return;done=true;clearInterval(iv);let a=0,b=0,c=0;
+M.forEach((q,i)=>{const r=document.querySelector(`input[name=m${i}]:checked`),ok=r&&+r.value===q[2];ok&&a++;mark($("a"+i),ok,ok?"✓ إجابة صحيحة":"✗ الإجابة الصحيحة: "+L[q[2]]+") "+q[1][q[2]])});
+T.forEach((q,i)=>{const r=document.querySelector(`input[name=t${i}]:checked`),ok=r&&+r.value===q[1];ok&&b++;mark($("b"+i),ok,ok?"✓ إجابة صحيحة":"✗ الصحيح: "+(q[1]?"✓ صحيحة":"✗ خاطئة"))});
+W.forEach((q,i)=>{const v=norm($("w"+i).value),ok=v&&q[2].some(k=>v.includes(k));ok&&c++;mark($("c"+i),ok,ok?"✓ إجابة صحيحة":"✗ الإجابة الصحيحة: "+q[1])});
+document.querySelectorAll("input").forEach(e=>e.disabled=true);$("sub").hidden=true;
+const t=a+b+c,n=$("nm").value.trim();
+$("res").hidden=false;$("res").innerHTML=`${n?"<div>"+n.replace(/</g,"&lt;")+"</div>":""}<div class="sc">${t} / 35</div><div class="mu">الأول: ${a}/20 · الثاني: ${b}/10 · الثالث: ${c}/5</div><div class="row"><button onclick="location.reload()">إعادة الامتحان</button>${SHOW?'<button class="s" onclick="document.getElementById(\'a0\').scrollIntoView()">مراجعة الإجابات</button>':''}</div>`;
+$("res").scrollIntoView();$("res").insertAdjacentHTML("beforeend","<div class='mu' id='sv'></div>");saveRes({n,t,a,b,c})}
+$("tb").onclick=async()=>{const p=$("tp");p.hidden=false;p.textContent="جارٍ التحميل…";try{const s=await db.collection("results").get();const rows=s.docs.map(d=>d.data()).sort((x,y)=>y.ts-x.ts);p.textContent="";if(!rows.length){p.textContent="لا توجد نتائج بعد.";return}const tb=document.createElement("table");tb.style.cssText="width:100%;border-collapse:collapse;margin-top:8px";const add=(v,h)=>{const r=tb.insertRow();v.forEach(x=>{const c=document.createElement(h?"th":"td");c.textContent=x;c.style.cssText="border:1px solid var(--bd);padding:4px 8px;text-align:center";r.appendChild(c)})};add(["الاسم","الدرجة","س١","س٢","س٣","الوقت"],1);rows.forEach(r=>add([r.name,r.total+"/35",r.a,r.b,r.c,new Date(r.ts).toLocaleString("ar-EG")]));p.appendChild(tb)}catch(e){p.textContent="تعذّر تحميل النتائج."}};
+let armed=false;$("sub").onclick=()=>{if(armed){finish();return}armed=true;$("sub").textContent="اضغط مرة أخرى لتأكيد التسليم";setTimeout(()=>{if(!done){armed=false;$("sub").textContent="تسليم الامتحان"}},4000)};
+</script>
+</body>
+</html>
